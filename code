@@ -1,0 +1,141 @@
+import streamlit as st
+
+# Page Settings
+st.set_page_config(
+    page_title="Skin Care Advisor & Assistant",
+    page_icon="🌸",
+    layout="centered"
+)
+
+# Heading
+st.title("🌸 Skin Care Advisor & Assistant")
+st.write("Welcome! Get simple skincare advice according to your skin.")
+
+st.divider()
+
+# Skin Care Advice Function
+def get_advice(skin_type, problem):
+
+    advice = {
+        "Oily": "Use a gentle cleanser and oil-free moisturizer.",
+        "Dry": "Use a gentle cleanser and moisturizing cream.",
+        "Normal": "Maintain a simple daily skincare routine.",
+        "Sensitive": "Use fragrance-free products and patch-test them."
+    }
+
+    problem_tips = {
+        "Acne": "Avoid squeezing pimples and use gentle products.",
+        "Dark Spots": "Use sunscreen daily and consult a dermatologist.",
+        "Dryness": "Apply moisturizer regularly.",
+        "None": "Keep following a healthy skincare routine."
+    }
+
+    return advice[skin_type] + " " + problem_tips[problem]
+
+
+# Skin Type Section
+st.header("🧴 Skin Care Advisor")
+
+skin_type = st.selectbox(
+    "Select Your Skin Type",
+    ["Oily", "Dry", "Normal", "Sensitive"]
+)
+
+problem = st.selectbox(
+    "Select Your Skin Problem",
+    ["Acne", "Dark Spots", "Dryness", "None"]
+)
+
+if st.button("Get My Advice"):
+
+    result = get_advice(skin_type, problem)
+
+    st.success("Your Skin Care Advice:")
+    st.write(result)
+
+
+st.divider()
+
+# Product Recommendations
+st.header("🧴 Product Recommendations")
+
+products = {
+    "Oily": ["Oil-free moisturizer", "Gentle face wash"],
+    "Dry": ["Hydrating moisturizer", "Gentle cleanser"],
+    "Normal": ["Light moisturizer", "Sunscreen"],
+    "Sensitive": ["Fragrance-free moisturizer", "Gentle cleanser"]
+}
+
+if st.button("Suggest Products"):
+    st.write("Recommended products for", skin_type, "skin:")
+
+    for product in products[skin_type]:
+        st.write("✅", product)
+
+
+st.divider()
+
+# Skin Care Assistant
+st.header("💬 Skin Care Assistant")
+
+question = st.text_input("Ask your skincare question:")
+
+def assistant_answer(question):
+
+    question = question.lower()
+
+    if "acne" in question or "pimple" in question:
+        return "Use gentle products and avoid squeezing pimples."
+
+    elif "dry skin" in question:
+        return "Use moisturizer regularly and avoid hot water."
+
+    elif "oily skin" in question:
+        return "Use a gentle cleanser and oil-free moisturizer."
+
+    elif "dark spots" in question:
+        return "Use broad-spectrum sunscreen SPF 30 or higher."
+
+    elif "sunscreen" in question:
+        return "Use broad-spectrum SPF 30 or higher every day."
+
+    elif "face wash" in question:
+        return "Choose a gentle face wash suitable for your skin type."
+
+    else:
+        return "Sorry! Try asking about acne, dry skin, oily skin or sunscreen."
+
+
+if st.button("Ask Assistant"):
+    if question.strip() != "":
+        answer = assistant_answer(question)
+        st.info(answer)
+    else:
+        st.warning("Please enter a question first.")
+
+
+st.divider()
+
+# Daily Skin Care Tips
+st.header("✨ Daily Skin Care Tips")
+
+tips = [
+    "Drink enough water.",
+    "Wash your face gently.",
+    "Use sunscreen every day.",
+    "Remove makeup before sleeping.",
+    "Keep your skin clean."
+]
+
+for tip in tips:
+    st.write("🌸", tip)
+
+st.divider()
+
+st.caption(
+    "Skin Care Advisor & Assistant | Programming Fundamentals Project"
+)
+
+st.caption(
+    "This application provides general skincare information, not medical diagnosis."
+)
